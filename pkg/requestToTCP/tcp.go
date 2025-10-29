@@ -15,15 +15,14 @@ import (
 // Connection: close\r\n
 // \r\n
 // {"name":"Alice","age":30}
-func Rtotcp(req *http.Request) (string, error) {
+func Rtotcp(req *http.Request, host string) (string, error) {
 	body, err := io.ReadAll(req.Body)
 	if err != nil {
 		return "", err
 	}
-
 	return fmt.Sprintf("%s %s %s\r\n"+
 		"%s\r\n"+
-		"%s", req.Method, req.URL.Path, req.Proto, htos(req.Header, req.Host), string(body)), nil
+		"%s", req.Method, req.URL.Path, req.Proto, htos(req.Header, host), string(body)), nil
 }
 
 func htos(header http.Header, host string) string {
